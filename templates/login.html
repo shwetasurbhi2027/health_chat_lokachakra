@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lokachat Demo Login</title>
+</head>
+<body>
+  <h3>Demo Login</h3>
+
+  {% if error %}
+    <p style="color:red;">{{ error }}</p>
+  {% endif %}
+
+  <form method="POST">
+    <input
+      type="text"
+      name="user_id"
+      placeholder="Enter User ID"
+      required
+      style="width:300px"
+    />
+    <br><br>
+    <button type="submit">Login</button>
+  </form>
+
+  <p style="font-size:12px;color:gray;">
+    Demo mode: enter an existing user_id from the database.
+  </p>
+</body>
+</html>

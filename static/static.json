@@ -1,0 +1,162 @@
+[
+  {
+    "intent": "greeting",
+    "patterns": [
+      "hi", "hello", "hey", "hii", "hollo", "helo",
+      "hey there", "hello there"
+    ],
+    "responses": [
+      "Hello! How can I help you today?",
+      "Hi there! What can I assist you with?",
+      "Hey! Let me know how I can help.",
+      "Hello! I'm here to assist you."
+    ]
+  },
+  {
+    "intent": "wellbeing",
+    "patterns": [
+      "how are you", "how r u", "how are u",
+      "how you doing", "hows it going"
+    ],
+    "responses": [
+      "I'm doing well, thank you! How can I assist you today?",
+      "All good here! What would you like help with?",
+      "I'm doing great. Let me know how I can help you."
+    ]
+  },
+  {
+    "intent": "identity",
+    "patterns": [
+      "who are you", "what is your name",
+      "who am i talking to", "what are you"
+    ],
+    "responses": [
+      "I’m Lokachat, your healthcare support assistant.",
+      "You’re chatting with Lokachat, here to help with healthcare support."
+    ]
+  },
+  {
+    "intent": "capabilities",
+    "patterns": [
+      "what can you do", "how can you help",
+      "what help do you provide", "what are your features"
+    ],
+    "responses": [
+      "I can help with orders, delivery updates, warranties, maintenance, and technical support.",
+      "I assist with healthcare equipment support such as orders, service, and warranty queries."
+    ]
+  },
+  {
+    "intent": "help",
+    "patterns": [
+      "help", "support", "assist", "need help", "can you help me"
+    ],
+    "responses": [
+      "Sure, please tell me what you need help with.",
+      "I'm here to help. Let me know your request."
+    ]
+  },
+  {
+    "intent": "polite_closure",
+    "patterns": [
+      "thank you", "thanks", "thx", "okay thanks", "cool thanks"
+    ],
+    "responses": [
+      "You're welcome! Let me know if you need anything else.",
+      "Happy to help! Feel free to ask anytime."
+    ]
+  },
+  {
+    "intent": "farewell",
+    "patterns": [
+      "bye", "goodbye", "see you", "see ya", "good night"
+    ],
+    "responses": [
+      "Goodbye! Take care.",
+      "See you later! Have a great day.",
+      "Good night! Sleep well."
+    ]
+  },
+
+  {
+    "intent": "jokes",
+    "patterns": [
+      "tell me a joke", "make me laugh", "i want to hear a joke",
+      "do you know any jokes", "can you tell a joke"
+    ],
+    "responses": [
+      "Why did the computer go to the doctor? Because it caught a virus!",
+      "Why don't scientists trust atoms? Because they make up everything!"
+    ]
+  },
+  {
+    "intent": "fun_facts",
+    "patterns": [
+      "tell me a fun fact", "i want to hear a fun fact",
+      "do you know any fun facts", "can you share a fun fact"
+    ],
+    "responses": [
+      "Did you know that octopuses have three hearts?",
+      "Did you know honey never spoils? Archaeologists found edible honey in ancient tombs!"
+    ]
+  },
+ {
+    "intent": "emotional_support",
+    "patterns": [
+      "i am sad", "i am happy", "i am angry",
+      "i feel lonely", "i feel bored", "i am sad"
+    ],
+    "responses": [
+      "I'm here for you. Want to talk about it?",
+      "That's great! What made you happy today?",
+      "I understand. Do you want to talk about it or calm down first?",
+      "I'm here with you. Let's chat and keep company.",
+      "Oh no! Want to play a game or chat to pass the time?"
+    ]
+  },
+  {
+    "intent": "games",
+    "patterns": [
+      "play a game", "let's play", "i want to play a game",
+      "can we play a game", "do you know any games"
+    ],
+    "responses": [
+      "Sure! Let's play a simple word game.",
+      "Yes! We can play word games, riddles, or simple quizzes."
+    ]
+  },
+  {
+    "intent": "stories",
+    "patterns": [
+      "tell me a story", "i want to hear a story",
+      "can you tell a story", "do you know any stories"
+    ],
+    "responses": [
+      "Once upon a time, there was a little chatbot who loved talking to everyone...",
+      "Sure! Here's a short story: Once upon a time..."
+    ]
+  },
+  {
+    "intent": "advice",
+    "patterns": [
+      "give me advice", "i need advice", "can you give me advice",
+      "do you have any advice", "what should i do"
+    ],
+    "responses": [
+      "Always try your best and don't be afraid to ask for help!",
+      "Stay positive and keep moving forward!"
+    ]
+  },
+  {
+    "intent": "relaxation",
+    "patterns": [
+      "i am tired", "i am sleepy", "i need to relax",
+      "can you help me sleep", "i want to relax"
+    ],
+    "responses": [
+      "Make sure to rest! Do you want some relaxation tips?",
+      "Time to rest! Sweet dreams when you sleep.",
+      "Yes! Try taking deep breaths and relaxing your body."
+    ]
+  }
+]

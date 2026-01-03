@@ -1,0 +1,11 @@
+{
+  "action": "list | get_latest | get | explain | check | compare",
+  "resource": "orders | invoices | products | tickets | warranty | amc | delivery | documents",
+  "filters": {
+    "limit": null,
+    "status": null,
+    "date_range": null
+  },
+  "requires_db": true,
+  "requires_docs": false
+}

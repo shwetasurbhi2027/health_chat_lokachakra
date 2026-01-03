@@ -1,0 +1,78 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lokachat</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; }
+    .chatbox { width: 420px; margin: 50px auto; background: white; padding: 20px; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .messages { height: 320px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; background: #fff; }
+    .user { color: blue; margin: 8px 0; text-align: right; }
+    .bot { color: green; margin: 8px 0; text-align: left; }
+  </style>
+</head>
+<body>
+
+<div class="chatbox">
+  <h3>Lokachat</h3>
+  <div class="messages" id="messages"></div>
+  <input type="text" id="input" placeholder="Type a message..." style="width:75%">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+// Added healthcare keywords so the frontend knows to ask the backend RAG
+const BACKEND_KEYWORDS = [
+  "order","delivery","status","invoice","bill",
+  "complaint","ticket","support","ai","healthcare",
+  "medical","chatbot","what is","how to","explain"
+];
+
+function normalize(text) {
+  return text.toLowerCase().trim();
+}
+
+function requiresBackend(text) {
+  return BACKEND_KEYWORDS.some(k => text.includes(k));
+}
+
+async function sendMessage() {
+  const input = document.getElementById("input");
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const messages = document.getElementById("messages");
+  messages.innerHTML += `<div class="user"><b>You:</b> ${msg}</div>`;
+  
+  const text = normalize(msg);
+  let botReply = null;
+
+  // Always try backend first for specific keywords or if unsure
+  if (requiresBackend(text) || text.split(' ').length > 3) {
+    try {
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg })
+      });
+
+      const data = await res.json();
+      // FIXED: Use .reply to match app.py
+      botReply = data.reply; 
+    } catch (err) {
+      botReply = "Backend is currently unavailable.";
+    }
+  }
+
+  if (!botReply) {
+    botReply = "I can help with orders, invoices, or medical documentation.";
+  }
+
+  messages.innerHTML += `<div class="bot"><b>Bot:</b> ${botReply}</div>`;
+  messages.scrollTop = messages.scrollHeight;
+  input.value = "";
+}
+</script>
+</body>
+</html>
